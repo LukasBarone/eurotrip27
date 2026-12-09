@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-09',
+  dataVersion: '2026-12-10',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -53,7 +53,8 @@ window.TRIP = {
         ['Baldeação 2', 'Osnabrück Hbf — 38 min'],
         ['Trem 3', 'ICE 1078 · Osnabrück Hbf 14h23 (plat. 3) → Hamburg Hbf 16h15'],
         ['Tarifa', 'Super Sparpreis Europa, 2ª classe, 2 pessoas, sem cancelamento'],
-        ['Obrigatório', 'Trem fixo: ICE 1078 das 14h23. Levar documento com foto.'],
+        ['Trem obrigatório', 'LIBERADO — o bilhete atualizado diz "Zugbindung aufgehoben": vale para outros trens do mesmo percurso entre 13/02 e 15/02 (3h). Isso costuma indicar mudança de horário: conferir a conexão no app DB Navigator.'],
+        ['Documento', 'Levar documento com foto'],
         ['Valor', '€ 73,98 (registrado R$ 480,00)']
       ]
     },
