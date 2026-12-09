@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-10e',
+  dataVersion: '2026-12-10f',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -115,7 +115,7 @@ window.TRIP = {
         ['Custo', '~R$ 450 de transporte (estimativa, não comprado)'],
         ['Hospedagem', 'Nenhuma — voltar para Salzburgo no mesmo dia']
       ],
-      warn: 'Transporte ainda não definido nem comprado.'
+      warn: 'Transporte ainda não definido nem comprado.', warnTodo: 'todo2'
     },
     {
       id: 't08', kind: 'train', cat: 'trem', status: 'comprado',
@@ -151,7 +151,7 @@ window.TRIP = {
         ['Bagagem', '1 mala de mão gratuita por passageiro (conferir no checkout)'],
         ['Valor', 'R$ 4.113 para 2 (cotação Google Voos de 03/12/2026)']
       ],
-      warn: 'AINDA NÃO COMPRADO.'
+      warn: 'Ainda não comprado.', warnTodo: 'todo0'
     },
 
     // ---------------- HOSPEDAGENS ----------------
@@ -164,7 +164,7 @@ window.TRIP = {
     { id: 's4', kind: 'stay', cat: 'hospedagem', status: 'pago', city: 'Praga', title: 'Airbnb em Praga',
       checkIn: '2027-02-18', checkOut: '2027-02-21', nights: 3, brl: 1119.79, committed: true, installments: '3x sem juros',
       details: [['Localização', 'Perto de Praha hlavní nádraží (estação central)']],
-      warn: 'Chegada 23h37 — confirmar check-in tardio / acesso autônomo (pode passar da meia-noite).' },
+      warn: 'Chegada 23h37: combinar com o anfitrião como entrar (pode passar da meia-noite).', warnTodo: 'todo6' },
     { id: 's5', kind: 'stay', cat: 'hospedagem', status: 'reservado', city: 'Viena', title: 'Hotel Deutschmeister',
       checkIn: '2027-02-21', checkOut: '2027-02-24', nights: 3, eur: 178.20, brl: 1099.00, committed: true,
       details: [['Quarto', 'Duplo, 3 noites'], ['Pagamento', '€ 178,20 — cobrança programada (€0 pago no comprovante)']] },
@@ -181,7 +181,7 @@ window.TRIP = {
         ['Pagamento', 'Pagar 7 dias antes (previsão 20/02/2027)'],
         ['Último dia', 'Pedir para guardar malas após o check-out']
       ],
-      warn: 'Chegada após voo das 19h15 — check-in só até meia-noite.' },
+      warn: 'Chegada depois do voo das 19h15; o check-in vai só até meia-noite.', warnTodo: 'todo21' },
 
     // ---------------- PASSEIOS (seção própria) ----------------
     { id: 'a1', kind: 'activity', cat: 'passeio', status: 'pago', city: 'Viena', title: 'Luz da Criação — Categoria I',
@@ -243,13 +243,6 @@ window.TRIP = {
     { id: 'todo20', text: 'No final: importar o pacote de bilhetes nos dois celulares e testar sem internet' }
   ],
 
-  projection: [
-    { label: 'Voo Roma → São Paulo (cotação)', brl: 4113, item: 't10' },
-    { label: 'Transporte Hallstatt (estimativa)', brl: 450, item: 'h01' },
-    { label: 'Alimentação econômica (meta)', brl: 4700 },
-    { label: 'Transporte urbano e traslados (verba)', brl: 1000, brlMax: 1500 }
-  ],
-
   info: [
     { title: 'Estações certas', lines: [
       'Berlim: Berlin Hbf', 'Dresden: Dresden Hbf',
@@ -268,9 +261,6 @@ window.TRIP = {
     { title: 'Entrada na Europa', lines: [
       'Os 5 países são Schengen. Regra geral: até 90 dias em 180, sem visto, para turismo.',
       'ETIAS: verificar em fonte oficial antes de fev/2027.',
-      'Isto é orientação de planejamento, não verificação jurídica.'] },
-    { title: 'Câmbio usado nas estimativas', lines: [
-      '≈ R$ 6,49 / € (referência histórica).',
-      'Substituir pelos lançamentos reais do cartão quando a fatura fechar.'] }
+      'Isto é orientação de planejamento, não verificação jurídica.'] }
   ]
 };

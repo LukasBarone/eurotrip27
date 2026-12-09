@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#0f2a44">
+  <meta name="theme-color" content="#1b2f6b">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
@@ -17,7 +17,7 @@
 </head>
 <body>
   <header id="top">
-    <button id="back" class="icon-btn" aria-label="Voltar" hidden>‹</button>
+    <button id="back" class="nav-btn" aria-label="Voltar" hidden><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <div class="top-text">
       <h1 id="top-title">Eurotrip 2027</h1>
       <p id="top-sub"></p>
@@ -28,11 +28,9 @@
   <main id="view" tabindex="-1"></main>
 
   <nav id="tabs" aria-label="Seções">
-    <a href="#/hoje" data-tab="hoje"><span class="ti">◉</span>Hoje</a>
-    <a href="#/roteiro" data-tab="roteiro"><span class="ti">≡</span>Roteiro</a>
-    <a href="#/passeios" data-tab="passeios"><span class="ti">★</span>Passeios</a>
-    <a href="#/custos" data-tab="custos"><span class="ti">€</span>Custos</a>
-    <a href="#/mais" data-tab="mais"><span class="ti">⋯</span>Mais</a>
+    <a href="#/hoje" data-tab="hoje"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Hoje</span></a>
+    <a href="#/roteiro" data-tab="roteiro"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><path d="M4.5 6h.01M4.5 12h.01M4.5 18h.01" stroke-width="2.6"/></svg><span>Roteiro</span></a>
+    <a href="#/mais" data-tab="mais"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="2.8"/></svg><span>Mais</span></a>
   </nav>
 
   <div id="overlay" hidden></div>
