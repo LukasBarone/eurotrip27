@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-10d',
+  dataVersion: '2026-12-10e',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -216,7 +216,14 @@ window.TRIP = {
     { id: 'todo2', text: 'Definir e comprar ida e volta a Hallstatt (26/02), com horários de inverno' },
     { id: 'todo12', text: 'Contratar seguro-viagem; conferir validade dos passaportes, ETIAS e regras de entrada' },
     // Confirmar com hospedagens / empresas
-    { id: 'todo6', text: 'Combinar check-in tardio em Praga (chegada 23h37 de 18/02) e chegada em Roma até meia-noite (27/02)' },
+    // alertFrom: a partir dessa data o app alerta no Hoje se não estiver marcada; urgentFrom: alerta em vermelho;
+    // day/item: o alerta também aparece nesse dia do roteiro e nessa hospedagem até ser marcada.
+    { id: 'todo6', text: 'Combinar com o anfitrião de Praga a chegada perto da meia-noite (trem chega 23h37 de 18/02)',
+      alert: 'Praga: vocês chegam perto da meia-noite. O anfitrião já sabe e explicou como entrar?',
+      item: 's4', day: '2027-02-18', alertFrom: '2027-02-04', urgentFrom: '2027-02-15' },
+    { id: 'todo21', text: 'Avisar o hotel de Roma (Domus Filiberto) do horário de chegada e perguntar sobre chegada depois da meia-noite (27/02)',
+      alert: 'Roma: o check-in vai só até meia-noite e o voo chega 19h15. O hotel já sabe do horário e do que fazer se vocês atrasarem?',
+      item: 's7', day: '2027-02-27', alertFrom: '2027-02-13', urgentFrom: '2027-02-24' },
     { id: 'todo17', text: 'Conferir na DB Navigator a conexão Amsterdã → Hamburgo (13/02): o bilhete novo liberou o trem obrigatório' },
     { id: 'todo16', text: 'Conferir se os nomes impressos nos bilhetes da ČD (Praga → Viena) e da ÖBB batem com os passaportes' },
     { id: 'todo18', text: 'Conferir no e-mail se os localizadores da ITA e da Ryanair têm a letra O ou o número 0' },

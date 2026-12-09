@@ -18,7 +18,9 @@
   const wd = (d) => WD[parse(d).getUTCDay()];
   const longDate = (d) => `${WDL[parse(d).getUTCDay()]}, ${dm(d)}`;
   const hm = (t) => t ? t.replace(':', 'h') : '';
-  const todayStr = () => { const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
+  // ?hoje=AAAA-MM-DD simula outra data (só para testar os alertas)
+  const FAKE_TODAY = /^\d{4}-\d{2}-\d{2}$/.test(new URLSearchParams(location.search).get('hoje') || '') ? new URLSearchParams(location.search).get('hoje') : null;
+  const todayStr = () => { if (FAKE_TODAY) return FAKE_TODAY; const n = new Date(); return `${n.getFullYear()}-${String(n.getMonth() + 1).padStart(2, '0')}-${String(n.getDate()).padStart(2, '0')}`; };
   const nowHM = () => { const n = new Date(); return `${String(n.getHours()).padStart(2, '0')}:${String(n.getMinutes()).padStart(2, '0')}`; };
   const diffDays = (a, b) => Math.round((parse(b) - parse(a)) / 86400000);
   const DAYS = []; for (let d = T.start; d <= T.end; d = addDays(d, 1)) DAYS.push(d);
@@ -122,6 +124,7 @@
       const pend = pendingTodos().length;
       const attention = ITEMS.filter(i => i.warn && i.kind !== 'doc');
       return `
+        ${alertsHtml(openAlerts())}
         <section class="hero">
           <div class="hero-n">${n}</div>
           <div class="hero-l">dias para a viagem</div>
@@ -134,7 +137,7 @@
         ${tipBox()}`;
     }
     if (t > T.end) return `<section class="hero"><div class="hero-l">Viagem concluída 🎉</div></section>` + viewRoteiro();
-    return viewDia(t);
+    return alertsHtml(openAlerts().filter(a => a.day !== t)) + viewDia(t);
   }
 
   function viewDia(d) {
@@ -153,6 +156,7 @@
         <div class="daynav-t"><strong>Dia ${idx + 1} de ${DAYS.length}${isToday ? ' · hoje' : ''}</strong><span>${longDate(d)} · ${esc(placeFor(d))}</span></div>
         ${next ? `<a class="icon-btn" href="#/dia/${next}" aria-label="Próximo dia">›</a>` : '<span></span>'}
       </div>
+      ${alertsHtml(T.todos.filter(t => t.day === d && t.alertFrom && !state.todos.done[t.id]))}
       ${evs.length ? `<h2>Deslocamentos e hospedagem</h2><div class="list">${evs.map((e, i) => eventRow(e, { next: i === nextIdx })).join('')}</div>` : '<p class="muted pad">Sem deslocamentos neste dia.</p>'}
       ${tonight ? stayCard(tonight, 'Dormir hoje em') : `<div class="card"><div class="card-k">Noite</div><div class="card-t">${esc(placeFor(d)) || '—'}</div></div>`}
       ${acts.length ? `<h2>Passeios do dia</h2><div class="list">${acts.map(a => eventRow({ it: a, label: a.title, time: a.time })).join('')}</div>` : ''}
@@ -226,6 +230,23 @@
 
   const allTodos = () => [...T.todos, ...state.todos.custom];
   const pendingTodos = () => allTodos().filter(t => !state.todos.done[t.id]);
+
+  // ---------- alertas: pendências com data que ainda não foram marcadas ----------
+  const openAlerts = (date = todayStr()) => T.todos.filter(t => t.alertFrom && !state.todos.done[t.id] && date >= t.alertFrom && date <= t.day);
+  function alertCard(t, opts = {}) {
+    const date = todayStr();
+    const urgent = date >= t.urgentFrom;
+    const left = diffDays(date, t.day);
+    const when = left > 1 ? `faltam ${left} dias` : left === 1 ? 'é amanhã' : left === 0 ? 'é hoje' : '';
+    return `<div class="alertc ${urgent ? 'urgent' : ''}">
+      <div class="alertc-t">${urgent ? '🚨' : '🔔'} ${esc(t.alert || t.text)}</div>
+      <div class="alertc-s">${esc(t.text)}${when ? ` · ${dm(t.day)}, ${when}` : ''}</div>
+      <div class="alertc-a">
+        ${opts.noLink || !t.item ? '' : `<a class="btn ghost small" href="#/item/${t.item}">Ver hospedagem</a>`}
+        <button class="btn small" data-act="todo-done" data-id="${t.id}">✓ Já resolvi</button>
+      </div></div>`;
+  }
+  const alertsHtml = (list, opts) => list.map(t => alertCard(t, opts)).join('');
   function viewPendencias() {
     const list = allTodos();
     const item = (t) => `<label class="todo ${state.todos.done[t.id] ? 'done' : ''}"><input type="checkbox" data-act="todo" data-id="${t.id}" ${state.todos.done[t.id] ? 'checked' : ''}><span>${esc(t.text)}</span>${t.id.startsWith('todo') ? '' : `<button class="link danger" data-act="todo-del" data-id="${t.id}">remover</button>`}</label>`;
@@ -295,6 +316,7 @@
          <button class="btn ghost" data-act="edit">✎ Editar códigos e notas</button>`;
 
     return `
+      ${alertsHtml(T.todos.filter(t => t.item === id && t.alertFrom && !state.todos.done[t.id]), { noLink: true })}
       <section class="item-h">
         <div class="item-ico">${ICON[it.kind]}</div>
         <div><h2 class="item-t">${esc(it.title)}</h2>${it.carrier ? `<div class="muted">${esc(it.carrier)}</div>` : ''}
@@ -351,8 +373,13 @@
     $('#top-sub').textContent = isRoot ? `${dm(T.start)} → ${dm(T.end)} · ${T.travelers} viajantes` : '';
     const tab = route in TAB_OF ? TAB_OF[route] : route;
     document.querySelectorAll('#tabs a').forEach(a => a.classList.toggle('on', a.dataset.tab === tab));
+    const nAlerts = openAlerts().length;
+    const hojeTab = $('#tabs a[data-tab="hoje"]');
+    hojeTab.classList.toggle('has-alert', nAlerts > 0);
+    hojeTab.dataset.count = nAlerts || '';
     if (route === 'item') loadThumbs();
-    if (route === 'hoje' && todayStr() >= T.start && todayStr() <= T.end) $('.ev.next')?.scrollIntoView({ block: 'center' });
+    // durante a viagem, rola até o próximo deslocamento — a não ser que haja alerta, que precisa ficar visível no topo
+    if (route === 'hoje' && todayStr() >= T.start && todayStr() <= T.end && !$('.alertc')) $('.ev.next')?.scrollIntoView({ block: 'center' });
   }
 
   async function loadThumbs() {
@@ -460,6 +487,8 @@
         if (confirm('Apagar este anexo do aparelho?')) { await DB.deleteFile(el.dataset.id); await refreshCounts(); render(); }
         break;
       case 'close-ov': closeOverlay(); break;
+      case 'todo-done':
+        state.todos.done[el.dataset.id] = true; await save(); toast('Marcado como resolvido'); render(); break;
       case 'pdf-zoom': el.classList.toggle('zoom'); break;
       case 'todo-del':
         ev.preventDefault();
