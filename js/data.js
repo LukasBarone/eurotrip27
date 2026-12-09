@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-10b',
+  dataVersion: '2026-12-10c',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -119,12 +119,12 @@ window.TRIP = {
     },
     {
       id: 't08', kind: 'train', cat: 'trem', status: 'comprado',
-      title: 'Trem Salzburgo → Aeroporto de Viena', carrier: 'ÖBB (via DB)',
+      title: 'Trem Salzburgo → Aeroporto de Viena', carrier: 'IC 645 · ÖBB (via DB)',
       from: 'Salzburg Hbf', to: 'Flughafen Wien',
       date: '2027-02-27', time: '12:11', endTime: '15:27',
       eur: 49.80, brl: 323.11, committed: true,
-      details: [['Duração', '3h16 — conferir se há conexão'], ['Destino', 'Flughafen Wien (aeroporto), não Wien Hbf'], ['Tarifa', 'Sparschiene, 2ª classe, 2 pessoas'], ['Valor', '€ 49,80 (≈ R$ 323,11)'], ['Comprado em', '04/12/2026'], ['Bilhete', 'O PDF é só a confirmação. Baixe o bilhete válido no link da ÖBB (salvo nos códigos). Depois de baixado, não dá mais para cancelar.'], ['Voo', 'Janela de 2h03 até o FR7177; bilhetes independentes. Acompanhar o trem e ir direto ao portão.']],
-      warn: 'O PDF da ÖBB não é o bilhete — baixar o bilhete válido antes da viagem. Janela de 2h03 até o voo.'
+      details: [['Trem', 'IC 645, direto (sem baldeação), 3h16'], ['Destino', 'Flughafen Wien Bahnhof (estação do aeroporto), não Wien Hbf'], ['Tarifa', 'Sparschiene, 2ª classe, sem troca nem reembolso'], ['Valor', '€ 24,90 por pessoa = € 49,80 (≈ R$ 323,11)'], ['Comprado em', '04/12/2026'], ['Bilhete', 'Bilhete válido baixado: 2 páginas, uma por pessoa, cada uma com seu QR code. Na Áustria vale mostrar no celular, com documento com foto.'], ['Voo', 'Janela de 2h03 até o FR7177; bilhetes independentes. Acompanhar o trem e ir direto ao portão.']],
+      warn: 'Janela de 2h03 até o voo, com bilhetes independentes. Acompanhar o IC 645 e ir direto ao portão.'
     },
     {
       id: 't09', kind: 'flight', cat: 'voo', status: 'comprado',
@@ -212,10 +212,9 @@ window.TRIP = {
   // ids fixos: não renumerar (o progresso marcado no celular é guardado por id)
   todos: [
     { id: 'todo0', text: 'Comprar Roma → São Paulo (03/03/2027), de preferência o Air Europa das 18h25' },
-    { id: 'todo15', text: 'Baixar o bilhete válido da ÖBB de Salzburgo → aeroporto (27/02) e mandar para o app (o de 24/02 já foi)' },
     { id: 'todo16', text: 'Conferir o nome impresso no bilhete da ČD (Praga → Viena) com o passaporte' },
     { id: 'todo2', text: 'Organizar ida e volta a Hallstatt (26/02) com horários de inverno' },
-    { id: 'todo3', text: 'Conferir conexões do trem Salzburgo → Flughafen Wien (27/02) e plano B para a janela de 2h03' },
+    { id: 'todo3', text: 'Plano B para a janela de 2h03 entre o IC 645 e o voo FR7177 (27/02)' },
     { id: 'todo4', text: 'Conferir nomes, documentos e franquia de bagagem em todos os bilhetes' },
     { id: 'todo5', text: 'Fazer check-in online da Ryanair no prazo' },
     { id: 'todo6', text: 'Confirmar check-in tardio em Praga (18/02) e chegada em Roma (27/02)' },
@@ -242,7 +241,7 @@ window.TRIP = {
       'Viena centro: Wien Hbf', 'Salzburgo: Salzburg Hbf',
       'Aeroporto de Viena: Flughafen Wien (não confundir com Wien Hbf)'] },
     { title: '27/02 — Salzburgo → aeroporto → Roma', lines: [
-      'Trem 12h11 → Flughafen Wien 15h27; voo FR7177 às 17h30.',
+      'Trem IC 645, direto: Salzburg Hbf 12h11 → Flughafen Wien 15h27; voo FR7177 às 17h30.',
       'Margem de 2h03 com bilhetes independentes: sem proteção se o trem atrasar.',
       'Check-in online da Ryanair antes; ir direto à segurança/portão.',
       'Acompanhar o trem no app da ÖBB e ter um plano B pensado.',
