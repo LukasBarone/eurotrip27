@@ -1,6 +1,6 @@
 // Service worker: guarda o app inteiro no aparelho para abrir sem internet.
 // Ao mudar qualquer arquivo, aumente VERSION para os celulares baixarem a nova versão.
-const VERSION = 'v6-2026-12-10';
+const VERSION = 'v7-2026-12-10';
 const CACHE = 'eurotrip2027-' + VERSION;
 const ASSETS = [
   './', 'index.html', 'css/app.css', 'js/data.js', 'js/db.js', 'js/app.js',

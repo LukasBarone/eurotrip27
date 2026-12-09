@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-10c',
+  dataVersion: '2026-12-10d',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -211,20 +211,29 @@ window.TRIP = {
 
   // ids fixos: não renumerar (o progresso marcado no celular é guardado por id)
   todos: [
+    // Comprar / reservar
     { id: 'todo0', text: 'Comprar Roma → São Paulo (03/03/2027), de preferência o Air Europa das 18h25' },
-    { id: 'todo16', text: 'Conferir o nome impresso no bilhete da ČD (Praga → Viena) com o passaporte' },
-    { id: 'todo2', text: 'Organizar ida e volta a Hallstatt (26/02) com horários de inverno' },
+    { id: 'todo2', text: 'Definir e comprar ida e volta a Hallstatt (26/02), com horários de inverno' },
+    { id: 'todo12', text: 'Contratar seguro-viagem; conferir validade dos passaportes, ETIAS e regras de entrada' },
+    // Confirmar com hospedagens / empresas
+    { id: 'todo6', text: 'Combinar check-in tardio em Praga (chegada 23h37 de 18/02) e chegada em Roma até meia-noite (27/02)' },
+    { id: 'todo17', text: 'Conferir na DB Navigator a conexão Amsterdã → Hamburgo (13/02): o bilhete novo liberou o trem obrigatório' },
+    { id: 'todo16', text: 'Conferir se os nomes impressos nos bilhetes da ČD (Praga → Viena) e da ÖBB batem com os passaportes' },
+    { id: 'todo18', text: 'Conferir no e-mail se os localizadores da ITA e da Ryanair têm a letra O ou o número 0' },
+    { id: 'todo13', text: 'Conferir taxa turística de Viena e Roma (paga na hospedagem?)' },
+    // Dinheiro
+    { id: 'todo7', text: 'Conferir a cobrança do Hotel Deutschmeister (€ 178,20) no cartão' },
+    { id: 'todo8', text: 'Reservar saldo para pagar Roma (R$ 1.800, previsão 20/02)' },
+    { id: 'todo9', text: 'Atualizar no app os valores em reais dos itens em euro quando a fatura fechar' },
+    // Planejar
     { id: 'todo3', text: 'Plano B para a janela de 2h03 entre o IC 645 e o voo FR7177 (27/02)' },
-    { id: 'todo4', text: 'Conferir nomes, documentos e franquia de bagagem em todos os bilhetes' },
-    { id: 'todo5', text: 'Fazer check-in online da Ryanair no prazo' },
-    { id: 'todo6', text: 'Confirmar check-in tardio em Praga (18/02) e chegada em Roma (27/02)' },
-    { id: 'todo7', text: 'Conferir cobrança do Hotel Deutschmeister (€ 178,20)' },
-    { id: 'todo8', text: 'Reservar saldo para Roma (R$ 1.800, previsão 20/02)' },
-    { id: 'todo9', text: 'Atualizar valores em reais dos itens em euro quando a fatura fechar' },
-    { id: 'todo11', text: 'Organizar traslados, transporte urbano e guarda-volumes (Dresden e Roma)' },
-    { id: 'todo12', text: 'Seguro-viagem, validade dos passaportes, ETIAS e regras migratórias' },
-    { id: 'todo13', text: 'Conferir taxa turística de Roma/Viena' },
-    { id: 'todo14', text: 'Anexar os comprovantes das hospedagens e do voo de ida no app' }
+    { id: 'todo11', text: 'Traslados (Schiphol, Fiumicino), transporte urbano e guarda-volumes em Dresden e Roma' },
+    { id: 'todo4', text: 'Conferir franquia de bagagem de mão em todos os voos (ITA, Ryanair e a volta)' },
+    // Perto da viagem
+    { id: 'todo5', text: 'Fazer check-in online da Ryanair no prazo e baixar os cartões de embarque' },
+    // App
+    { id: 'todo14', text: 'Mandar os comprovantes das 7 hospedagens e do Belvedere para entrar no app' },
+    { id: 'todo20', text: 'No final: importar o pacote de bilhetes nos dois celulares e testar sem internet' }
   ],
 
   projection: [
