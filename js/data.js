@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-04',
+  dataVersion: '2026-12-09',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -34,27 +34,36 @@ window.TRIP = {
         ['Voo 2', 'AZ 110 · FCO 14h30 → AMS 17h05'],
         ['Duração total', '16h25'],
         ['Tarifa', 'Economy Light, não reembolsável'],
+        ['Alteração', 'Máx. R$ 1.626,36 por passageiro + diferença de tarifa'],
+        ['Bordo', 'GRU→FCO refeição · FCO→AMS lanche'],
         ['Bagagem', 'Item pessoal 40×30×15 cm + mala de cabine até 8 kg (55×40×23 cm). Sem mala despachada.']
       ],
       notes: 'Valor registrado R$ 6.836,00 (há referência a R$ 6.836,02; conferir centavos na fatura).'
     },
     {
       id: 't02', kind: 'train', cat: 'trem', status: 'comprado',
-      title: 'Trem Amsterdã → Hamburgo',
-      from: 'Amsterdã', to: 'Hamburgo',
+      title: 'Trem Amsterdã → Hamburgo', carrier: '3 trens · 2 baldeações · DB',
+      from: 'Amsterdam Centraal', to: 'Hamburg Hbf',
       date: '2027-02-13', time: '10:00', endTime: '16:15',
-      brl: 480.00, committed: true,
-      details: [['Horário', 'Vem do registro anterior do roteiro — conferir no bilhete']],
-      warn: 'Horário a conferir no bilhete.'
+      eur: 73.98, brl: 480.00, committed: true,
+      details: [
+        ['Trem 1', 'ICE 145 · Amsterdam Centraal 10h00 (plataforma 8b) → Hengelo 11h51 (plat. 3b)'],
+        ['Baldeação 1', 'Hengelo — 43 min'],
+        ['Trem 2', 'Regional 61 (20369) · Hengelo 12h34 (plat. 11) → Osnabrück Hbf 13h45'],
+        ['Baldeação 2', 'Osnabrück Hbf — 38 min'],
+        ['Trem 3', 'ICE 1078 · Osnabrück Hbf 14h23 (plat. 3) → Hamburg Hbf 16h15'],
+        ['Tarifa', 'Super Sparpreis Europa, 2ª classe, 2 pessoas, sem cancelamento'],
+        ['Obrigatório', 'Trem fixo: ICE 1078 das 14h23. Levar documento com foto.'],
+        ['Valor', '€ 73,98 (registrado R$ 480,00)']
+      ]
     },
     {
       id: 't03', kind: 'train', cat: 'trem', status: 'comprado',
       title: 'Trem Hamburgo → Berlim', carrier: 'ICE 509',
       from: 'Hamburgo', to: 'Berlin Hbf',
       date: '2027-02-15', time: '10:35', endTime: '12:21',
-      brl: 259.40, committed: true,
-      details: [['Trem', 'ICE 509 (planejamento anterior)'], ['Horário', 'Conferir no bilhete']],
-      warn: 'Horário a conferir no bilhete.'
+      eur: 39.98, brl: 259.40, committed: true,
+      details: [['Trem', 'ICE 509, direto'], ['Tarifa', 'Super Sparpreis, 2ª classe, 2 pessoas, sem cancelamento'], ['Valor', '€ 39,98 (registrado R$ 259,40)'], ['Documento', 'Levar documento com foto']]
     },
     {
       id: 't04', kind: 'train', cat: 'trem', status: 'comprado',
@@ -62,7 +71,7 @@ window.TRIP = {
       from: 'Berlin Hbf', to: 'Dresden Hbf',
       date: '2027-02-18', time: '09:28', endTime: '11:07',
       eur: 43.98, brl: 285.35, committed: true,
-      details: [['Duração', '1h39'], ['Valor', '€ 43,98 (≈ R$ 285,35, câmbio estimado)']]
+      details: [['Duração', '1h39, direto'], ['Chegada', 'Dresden Hbf, plataforma 1'], ['Tarifa', 'Super Sparpreis, 2ª classe, 2 pessoas, sem cancelamento'], ['Valor', '€ 43,98 (≈ R$ 285,35, câmbio estimado)'], ['Documento', 'Levar documento com foto']]
     },
     {
       id: 'p01', kind: 'stop', cat: null, status: 'planejado',
@@ -71,21 +80,20 @@ window.TRIP = {
       details: [['Hospedagem', 'Nenhuma — só passar o dia'], ['Malas', 'Guardar na estação (Dresden Hbf) se necessário']]
     },
     {
-      id: 't05', kind: 'train', cat: 'trem', status: 'confirmar',
-      title: 'Trem Dresden → Praga', carrier: 'Super Sparpreis Europa',
+      id: 't05', kind: 'train', cat: 'trem', status: 'comprado',
+      title: 'Trem Dresden → Praga', carrier: 'RJ 179 · Deutsche Bahn · 1ª classe',
       from: 'Dresden Hbf', to: 'Praha hl. n.',
       date: '2027-02-18', time: '21:10', endTime: '23:37',
       eur: 59.98, brl: 389.16, committed: true,
-      details: [['Duração', '2h27'], ['Valor', '€ 59,98 (≈ R$ 389,16)'], ['Estação', 'Praha hl. n. — NÃO é Warszawa Praga']],
-      warn: 'Confirmar se o bilhete foi emitido para 2 adultos antes de comprar de novo.'
+      details: [['Duração', '2h27, direto'], ['Saída', 'Dresden Hbf, plataforma 1'], ['Tarifa', 'Super Sparpreis Europa, 1ª classe, 2 pessoas, sem cancelamento'], ['Valor', '€ 59,98 (≈ R$ 389,16)'], ['Estação', 'Praha hl. n. — NÃO é Warszawa Praga'], ['Documento', 'Levar documento com foto']]
     },
     {
       id: 't06', kind: 'train', cat: 'trem', status: 'comprado',
-      title: 'Trem Praga → Viena', carrier: 'České dráhy (via Omio)',
+      title: 'Trem Praga → Viena', carrier: 'rj 55 · České dráhy (via Omio)',
       from: 'Praha hl. n.', to: 'Wien Hbf',
       date: '2027-02-21', time: '08:36', endTime: '12:49',
       brl: 266.00, committed: true, installments: '3x sem juros',
-      details: [['Duração', '4h13, direto'], ['Vagão / assentos', 'Vagão 366, assentos 81 e 83']]
+      details: [['Duração', '4h13, direto'], ['Vagão / assentos', 'Vagão 366, assentos 81 e 83'], ['Tarifa', 'First Minute Europe, 2ª classe, 2 adultos'], ['Valor no bilhete', '918 Kč / € 37 (registrado R$ 266,00)'], ['Cancelamento', 'Até 24h antes de 21/02, com taxa de € 3 por pessoa'], ['Bilhete nominal', 'Conferir se o nome impresso corresponde ao passaporte']]
     },
     {
       id: 't07', kind: 'train', cat: 'trem', status: 'comprado',
@@ -93,7 +101,8 @@ window.TRIP = {
       from: 'Wien Hbf', to: 'Salzburg Hbf',
       date: '2027-02-24', time: '10:28', endTime: '12:53',
       eur: 39.80, brl: 258.22, committed: true,
-      details: [['Duração', '2h25, direto'], ['Valor', '€ 39,80 (≈ R$ 258,22)'], ['Comprado em', '03/12/2026'], ['Impressão', 'Confirmação ÖBB via DB pode pedir bilhete impresso']]
+      details: [['Duração', '2h25, direto'], ['Tarifa', 'Sparschiene, 2ª classe, 2 pessoas'], ['Valor', '€ 39,80 (≈ R$ 258,22)'], ['Comprado em', '03/12/2026'], ['Bilhete', 'O PDF é só a confirmação. Baixe o bilhete válido no link da ÖBB (salvo nos códigos). Depois de baixado, não dá mais para cancelar.']],
+      warn: 'O PDF da ÖBB não é o bilhete — baixar o bilhete válido antes da viagem.'
     },
     {
       id: 'h01', kind: 'daytrip', cat: 'passeio', status: 'planejado',
@@ -114,8 +123,8 @@ window.TRIP = {
       from: 'Salzburg Hbf', to: 'Flughafen Wien',
       date: '2027-02-27', time: '12:11', endTime: '15:27',
       eur: 49.80, brl: 323.11, committed: true,
-      details: [['Duração', '3h16 — conferir se há conexão'], ['Destino', 'Flughafen Wien (aeroporto), não Wien Hbf'], ['Valor', '€ 49,80 (≈ R$ 323,11)']],
-      warn: 'Janela de 2h03 até o voo; bilhetes independentes. Acompanhar o trem e ir direto ao portão.'
+      details: [['Duração', '3h16 — conferir se há conexão'], ['Destino', 'Flughafen Wien (aeroporto), não Wien Hbf'], ['Tarifa', 'Sparschiene, 2ª classe, 2 pessoas'], ['Valor', '€ 49,80 (≈ R$ 323,11)'], ['Comprado em', '04/12/2026'], ['Bilhete', 'O PDF é só a confirmação. Baixe o bilhete válido no link da ÖBB (salvo nos códigos). Depois de baixado, não dá mais para cancelar.'], ['Voo', 'Janela de 2h03 até o FR7177; bilhetes independentes. Acompanhar o trem e ir direto ao portão.']],
+      warn: 'O PDF da ÖBB não é o bilhete — baixar o bilhete válido antes da viagem. Janela de 2h03 até o voo.'
     },
     {
       id: 't09', kind: 'flight', cat: 'voo', status: 'comprado',
@@ -176,9 +185,16 @@ window.TRIP = {
 
     // ---------------- PASSEIOS (seção própria) ----------------
     { id: 'a1', kind: 'activity', cat: 'passeio', status: 'pago', city: 'Viena', title: 'Luz da Criação — Categoria I',
-      eur: 47.04, brl: 290.20, committed: true,
-      details: [['Ingressos', '2 × Categoria I'], ['Valor', '€ 47,04 (R$ 290,20)']],
-      warn: 'Data/horário não informados no comprovante — confirmar.' },
+      date: '2027-02-21', time: '21:00', eur: 47.04, brl: 290.20, committed: true,
+      address: 'Votivkirche, Rooseveltplatz, 1090 Wien',
+      details: [
+        ['Local', 'Votivkirche (Igreja Votiva), Rooseveltplatz, 1090 Wien'],
+        ['Ingressos', '2 adultos, Categoria I (Booking.com / Viator)'],
+        ['Voucher', 'Trocar o voucher pelo ingresso na igreja, pelo menos 15 min antes (até 20h45)'],
+        ['Atraso', 'Sem entrada a menos de 5 min do início'],
+        ['Contato do organizador', '+43 1 3763399'],
+        ['Valor', '€ 47,04 (R$ 290,20)']
+      ] },
     { id: 'a2', kind: 'activity', cat: 'passeio', status: 'reservado', city: 'Viena', title: 'Upper Belvedere — O Beijo (Klimt)',
       date: '2027-02-22', time: '10:00', brl: 279.00, committed: true,
       details: [['Inclui', 'Belvedere Superior, coleção permanente, 2 adultos'], ['Cancelamento grátis', 'Até 21/02/2027 às 10h']] },
@@ -193,22 +209,23 @@ window.TRIP = {
     { id: 'd7', kind: 'doc', title: 'Outros comprovantes', fields: [], details: [['Uso', 'Qualquer arquivo que não se encaixe em outro item']] }
   ],
 
+  // ids fixos: não renumerar (o progresso marcado no celular é guardado por id)
   todos: [
-    'Comprar Roma → São Paulo (03/03/2027), de preferência o Air Europa das 18h25',
-    'Verificar se o bilhete Dresden → Praga (18/02) foi emitido para 2 adultos',
-    'Organizar ida e volta a Hallstatt (26/02) com horários de inverno',
-    'Conferir conexões do trem Salzburgo → Flughafen Wien (27/02) e plano B para a janela de 2h03',
-    'Conferir nomes, documentos e franquia de bagagem em todos os bilhetes',
-    'Fazer check-in online da Ryanair no prazo',
-    'Confirmar check-in tardio em Praga (18/02) e chegada em Roma (27/02)',
-    'Conferir cobrança do Hotel Deutschmeister (€ 178,20)',
-    'Reservar saldo para Roma (R$ 1.800, previsão 20/02)',
-    'Atualizar valores em reais dos itens em euro quando a fatura fechar',
-    'Confirmar data/horário do Luz da Criação',
-    'Organizar traslados, transporte urbano e guarda-volumes (Dresden e Roma)',
-    'Seguro-viagem, validade dos passaportes, ETIAS e regras migratórias',
-    'Conferir taxa turística de Roma/Viena',
-    'Anexar todos os bilhetes e comprovantes neste app (e imprimir os que exigirem)'
+    { id: 'todo0', text: 'Comprar Roma → São Paulo (03/03/2027), de preferência o Air Europa das 18h25' },
+    { id: 'todo15', text: 'Baixar os bilhetes válidos da ÖBB (Viena → Salzburgo 24/02 e Salzburgo → aeroporto 27/02) e anexar no app' },
+    { id: 'todo16', text: 'Conferir o nome impresso no bilhete da ČD (Praga → Viena) com o passaporte' },
+    { id: 'todo2', text: 'Organizar ida e volta a Hallstatt (26/02) com horários de inverno' },
+    { id: 'todo3', text: 'Conferir conexões do trem Salzburgo → Flughafen Wien (27/02) e plano B para a janela de 2h03' },
+    { id: 'todo4', text: 'Conferir nomes, documentos e franquia de bagagem em todos os bilhetes' },
+    { id: 'todo5', text: 'Fazer check-in online da Ryanair no prazo' },
+    { id: 'todo6', text: 'Confirmar check-in tardio em Praga (18/02) e chegada em Roma (27/02)' },
+    { id: 'todo7', text: 'Conferir cobrança do Hotel Deutschmeister (€ 178,20)' },
+    { id: 'todo8', text: 'Reservar saldo para Roma (R$ 1.800, previsão 20/02)' },
+    { id: 'todo9', text: 'Atualizar valores em reais dos itens em euro quando a fatura fechar' },
+    { id: 'todo11', text: 'Organizar traslados, transporte urbano e guarda-volumes (Dresden e Roma)' },
+    { id: 'todo12', text: 'Seguro-viagem, validade dos passaportes, ETIAS e regras migratórias' },
+    { id: 'todo13', text: 'Conferir taxa turística de Roma/Viena' },
+    { id: 'todo14', text: 'Anexar os comprovantes das hospedagens e do voo de ida no app' }
   ],
 
   projection: [

@@ -224,7 +224,7 @@
       <p class="muted pad">Tudo que você digitar ou anexar fica só neste aparelho. Evite senhas e números completos de cartão.</p>`;
   }
 
-  const allTodos = () => [...T.todos.map((t, i) => ({ id: 'todo' + i, text: t })), ...state.todos.custom];
+  const allTodos = () => [...T.todos, ...state.todos.custom];
   const pendingTodos = () => allTodos().filter(t => !state.todos.done[t.id]);
   function viewPendencias() {
     const list = allTodos();
@@ -240,7 +240,7 @@
 
   function viewBackup() {
     return `<div class="card"><div class="card-t">Exportar</div><div class="card-s">Gera um arquivo com todos os códigos, notas, pendências e anexos. Mande para o seu irmão (WhatsApp, e-mail, Drive) e guarde uma cópia.</div><button class="btn" data-act="export">Exportar backup</button></div>
-      <div class="card"><div class="card-t">Importar</div><div class="card-s">Carrega um backup. Substitui códigos, notas e pendências deste aparelho e adiciona os anexos.</div><label class="btn">Escolher arquivo<input type="file" accept="application/json,.json" data-act="import" hidden></label></div>
+      <div class="card"><div class="card-t">Importar</div><div class="card-s">Carrega um backup ou pacote de bilhetes. Junta com o que já está neste aparelho, sem apagar nada; anexos repetidos não duplicam.</div><label class="btn">Escolher arquivo<input type="file" accept="application/json,.json" data-act="import" hidden></label></div>
       <p class="muted pad">⚠︎ O arquivo de backup contém seus códigos de reserva sem criptografia. Compartilhe só com quem viaja com você.</p>`;
   }
 
@@ -289,7 +289,7 @@
          ${it.kind !== 'doc' ? `<div class="grid2"><div><label class="lbl">Status</label><select id="st">${Object.entries(STATUS).map(([k, [l]]) => `<option value="${k}" ${k === st ? 'selected' : ''}>${l}</option>`).join('')}</select></div>
          ${it.brl != null ? `<div><label class="lbl">Valor real (R$)</label><input id="brl" inputmode="decimal" placeholder="${it.brl.toFixed(2)}" value="${e.brl ?? ''}"></div>` : ''}</div>` : ''}
          <div class="actions"><button class="btn" data-act="save">Salvar</button><button class="btn ghost" data-act="cancel">Cancelar</button></div>`
-      : `<div class="codes">${codes.filter(c => c.value).map(c => `<div class="code"><div class="code-l">${esc(c.label)}</div><div class="code-v" data-act="big" data-v="${esc(c.value)}" data-l="${esc(c.label)}">${esc(c.value)}</div><button class="icon-btn small" data-act="copy" data-v="${esc(c.value)}" aria-label="Copiar">⧉</button></div>`).join('') ||
+      : `<div class="codes">${codes.filter(c => c.value).map(c => `<div class="code"><div class="code-l">${esc(c.label)}</div><div class="code-v" data-act="big" data-v="${esc(c.value)}" data-l="${esc(c.label)}">${esc(c.value)}</div><span class="code-b">${/^https?:\/\//.test(c.value) ? `<a class="icon-btn small" href="${esc(c.value)}" target="_blank" rel="noopener" aria-label="Abrir link">↗</a>` : ''}<button class="icon-btn small" data-act="copy" data-v="${esc(c.value)}" aria-label="Copiar">⧉</button></span></div>`).join('') ||
           `<p class="muted">Nenhum código ainda. Toque em <strong>Editar</strong> para preencher${codes.length ? ': ' + codes.map(c => esc(c.label)).join(', ') : ''}.</p>`}</div>
          ${e.notes ? `<div class="notes">${esc(e.notes)}</div>` : ''}
          <button class="btn ghost" data-act="edit">✎ Editar códigos e notas</button>`;
@@ -376,6 +376,42 @@
     o.hidden = true; o.innerHTML = '';
   }
 
+  // ---------- PDF dentro do app (pdf.js, guardado para uso offline) ----------
+  let pdfjsP;
+  function loadPdfjs() {
+    if (!pdfjsP) pdfjsP = import(new URL('vendor/pdfjs/pdf.min.mjs', location.href).href).then(m => {
+      m.GlobalWorkerOptions.workerSrc = new URL('vendor/pdfjs/pdf.worker.min.mjs', location.href).href;
+      return m;
+    }).catch(e => { pdfjsP = null; throw e; });
+    return pdfjsP;
+  }
+  async function showPdf(f) {
+    const u = URL.createObjectURL(new Blob([f.data], { type: 'application/pdf' }));
+    showOverlay(`<div class="ov-title">${esc(f.name)}</div><div class="pdf-pages" id="pdfp" data-act="pdf-zoom"><p>Abrindo…</p></div>
+      <p class="ov-hint">Toque no bilhete para ampliar o QR code. Aumente o brilho da tela para escanear.</p>
+      <a class="btn ghost ov-ext" href="${u}" data-url="${u}" target="_blank" rel="noopener">Abrir fora do app</a>`, 'light pdf');
+    const box = $('#pdfp');
+    try {
+      const pdfjs = await loadPdfjs();
+      const doc = await pdfjs.getDocument({ data: new Uint8Array(f.data.slice(0)), isEvalSupported: false }).promise;
+      box.innerHTML = '';
+      const cssW = box.clientWidth;
+      for (let n = 1; n <= doc.numPages; n++) {
+        if ($('#overlay').hidden) break;
+        const page = await doc.getPage(n);
+        const base = page.getViewport({ scale: 1 });
+        const scale = Math.min(2400, cssW * Math.min(3, window.devicePixelRatio || 1) * 2.5) / base.width;
+        const vp = page.getViewport({ scale });
+        const c = document.createElement('canvas');
+        c.width = Math.floor(vp.width); c.height = Math.floor(vp.height);
+        box.appendChild(c);
+        await page.render({ canvas: c, viewport: vp }).promise;
+      }
+    } catch (e) {
+      box.innerHTML = `<p>Não foi possível mostrar o PDF aqui (${esc(e.message)}). Use “Abrir fora do app”.</p>`;
+    }
+  }
+
   let toastT;
   function toast(msg) { const t = $('#toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toastT); toastT = setTimeout(() => t.classList.remove('on'), 2200); }
 
@@ -414,15 +450,17 @@
         showOverlay(`<div class="big"><div class="big-l">${esc(el.dataset.l)}</div><div class="big-v">${esc(el.dataset.v)}</div></div>`, 'light'); break;
       case 'open-file': {
         const f = await DB.getFile(el.dataset.id); if (!f) break;
-        const u = URL.createObjectURL(new Blob([f.data], { type: f.type }));
-        if (f.type.startsWith('image/')) showOverlay(`<img class="ov-img" src="${u}" data-url="${u}" alt="">`, 'light');
-        else showOverlay(`<iframe class="ov-pdf" src="${u}" data-url="${u}" title="${esc(f.name)}"></iframe><a class="btn ov-ext" href="${u}" target="_blank" rel="noopener">Abrir no visualizador do celular</a>`, 'light');
+        if (f.type.startsWith('image/')) {
+          const u = URL.createObjectURL(new Blob([f.data], { type: f.type }));
+          showOverlay(`<img class="ov-img" src="${u}" data-url="${u}" alt="">`, 'light');
+        } else showPdf(f);
         break;
       }
       case 'del-file':
         if (confirm('Apagar este anexo do aparelho?')) { await DB.deleteFile(el.dataset.id); await refreshCounts(); render(); }
         break;
       case 'close-ov': closeOverlay(); break;
+      case 'pdf-zoom': el.classList.toggle('zoom'); break;
       case 'todo-del':
         ev.preventDefault();
         state.todos.custom = state.todos.custom.filter(t => t.id !== el.dataset.id); delete state.todos.done[el.dataset.id]; await save(); render(); break;
@@ -477,12 +515,36 @@
     setTimeout(() => URL.revokeObjectURL(u), 5000);
   }
 
+  // Junta o arquivo importado com o que já existe no aparelho: nada digitado aqui é apagado.
+  function mergeState(inc) {
+    for (const [id, e] of Object.entries(inc.edits || {})) {
+      const it = byId[id]; if (!it) continue;
+      const cur = state.edits[id] || {};
+      const codes = codesOf(it).map(c => ({ ...c }));
+      for (const c of e.codes || []) {
+        if (!c.value) continue;
+        const m = codes.find(x => x.label === c.label);
+        if (m) m.value = c.value; else codes.push({ label: c.label, value: c.value });
+      }
+      let notes = cur.notes || '';
+      if (e.notes && !notes.includes(e.notes)) notes = notes ? notes + '\n\n' + e.notes : e.notes;
+      state.edits[id] = { ...cur, codes, notes };
+      if (e.status) state.edits[id].status = e.status;
+      if (e.brl != null) state.edits[id].brl = e.brl;
+    }
+    if (inc.todos) {
+      Object.assign(state.todos.done, inc.todos.done || {});
+      for (const c of inc.todos.custom || []) if (!state.todos.custom.some(x => x.id === c.id)) state.todos.custom.push(c);
+    }
+  }
+
   async function importBackup(file) {
     try {
       const data = JSON.parse(await file.text());
       if (data.app !== 'eurotrip2027') throw new Error('Arquivo não é um backup deste app');
-      if (!confirm(`Importar backup de ${new Date(data.exported).toLocaleString('pt-BR')}?\nCódigos, notas e pendências deste aparelho serão substituídos; ${data.files.length} anexo(s) serão adicionados.`)) return;
-      state = { edits: {}, todos: { done: {}, custom: [] }, ...data.state };
+      const when = new Date(data.exported).toLocaleString('pt-BR');
+      if (!confirm(`Importar ${data.label || 'backup'} de ${when}?\nOs códigos e notas do arquivo são juntados aos deste aparelho (nada é apagado). ${data.files.length} anexo(s); os repetidos não duplicam.`)) return;
+      mergeState(data.state || {});
       await save();
       for (const f of data.files) await DB.addFile({ ...f, data: fromB64(f.data) });
       await refreshCounts(); toast('Backup importado'); location.hash = '#/hoje';
@@ -509,7 +571,12 @@
     const upd = () => { dot.className = navigator.serviceWorker?.controller ? 'ready' : ''; dot.title = navigator.serviceWorker?.controller ? 'Pronto para uso offline' : 'Modo offline ainda não ativo'; };
     if ('serviceWorker' in navigator) {
       navigator.serviceWorker.register('sw.js').then(() => navigator.serviceWorker.ready).then(upd).catch(() => {});
-      navigator.serviceWorker.addEventListener('controllerchange', upd);
+      // Nova versão publicada: recarrega uma vez para mostrar o roteiro atualizado (dados do aparelho são mantidos).
+      const hadController = !!navigator.serviceWorker.controller;
+      navigator.serviceWorker.addEventListener('controllerchange', () => {
+        upd();
+        if (hadController && !editing && $('#overlay').hidden) location.reload();
+      });
     }
     upd();
     render();
