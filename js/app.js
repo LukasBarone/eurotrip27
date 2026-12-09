@@ -528,6 +528,7 @@
       }
       let notes = cur.notes || '';
       if (e.notes && !notes.includes(e.notes)) notes = notes ? notes + '\n\n' + e.notes : e.notes;
+      if (e.replaceNotes) notes = e.notes || '';
       state.edits[id] = { ...cur, codes, notes };
       if (e.status) state.edits[id].status = e.status;
       if (e.brl != null) state.edits[id].brl = e.brl;

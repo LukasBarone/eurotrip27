@@ -7,7 +7,7 @@ window.TRIP = {
   travelers: 2,
   start: '2027-02-09',
   end: '2027-03-04',
-  dataVersion: '2026-12-10',
+  dataVersion: '2026-12-10b',
 
   // Campos sugeridos por tipo (aparecem vazios para preencher no app)
   fieldTemplates: {
@@ -102,8 +102,7 @@ window.TRIP = {
       from: 'Wien Hbf', to: 'Salzburg Hbf',
       date: '2027-02-24', time: '10:28', endTime: '12:53',
       eur: 39.80, brl: 258.22, committed: true,
-      details: [['Duração', '2h25, direto'], ['Tarifa', 'Sparschiene, 2ª classe, 2 pessoas'], ['Valor', '€ 39,80 (≈ R$ 258,22)'], ['Comprado em', '03/12/2026'], ['Bilhete', 'O PDF é só a confirmação. Baixe o bilhete válido no link da ÖBB (salvo nos códigos). Depois de baixado, não dá mais para cancelar.']],
-      warn: 'O PDF da ÖBB não é o bilhete — baixar o bilhete válido antes da viagem.'
+      details: [['Duração', '2h25, direto'], ['Saída', 'Wien Hbf, plataformas 3 a 12'], ['Tarifa', 'Sparschiene, 2ª classe, sem troca nem reembolso'], ['Valor', '€ 19,90 por pessoa = € 39,80 (≈ R$ 258,22)'], ['Comprado em', '03/12/2026'], ['Bilhete', 'Bilhete válido baixado: 2 páginas, uma por pessoa, cada uma com seu QR code. Na Áustria vale mostrar no celular, com documento com foto.'], ['Guardar', 'Manter o bilhete até sair da estação de Salzburgo']]
     },
     {
       id: 'h01', kind: 'daytrip', cat: 'passeio', status: 'planejado',
@@ -213,7 +212,7 @@ window.TRIP = {
   // ids fixos: não renumerar (o progresso marcado no celular é guardado por id)
   todos: [
     { id: 'todo0', text: 'Comprar Roma → São Paulo (03/03/2027), de preferência o Air Europa das 18h25' },
-    { id: 'todo15', text: 'Baixar os bilhetes válidos da ÖBB (Viena → Salzburgo 24/02 e Salzburgo → aeroporto 27/02) e anexar no app' },
+    { id: 'todo15', text: 'Baixar o bilhete válido da ÖBB de Salzburgo → aeroporto (27/02) e mandar para o app (o de 24/02 já foi)' },
     { id: 'todo16', text: 'Conferir o nome impresso no bilhete da ČD (Praga → Viena) com o passaporte' },
     { id: 'todo2', text: 'Organizar ida e volta a Hallstatt (26/02) com horários de inverno' },
     { id: 'todo3', text: 'Conferir conexões do trem Salzburgo → Flughafen Wien (27/02) e plano B para a janela de 2h03' },
